@@ -1,0 +1,9 @@
+<launch>
+
+<rosparam file="$(find bmo_description)/launch/controller.yaml" command="load"/>
+<node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false" output="screen" ns="bmo" args="hip1_joint_position_controller knee1_joint_position_controller ankle1_joint_position_controller hip2_joint_position_controller knee2_joint_position_controller ankle2_joint_position_controller joint_state_controller "/>
+<node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" respawn="false" output="screen">
+  <remap from="/joint_states" to="/bmo/joint_states"/>
+</node>
+
+</launch>
